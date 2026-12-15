@@ -151,6 +151,19 @@ Crie um arquivo `.env` (ou configure na Vercel) a partir de `.env.example`:
 | `OPENAI_BASE_URL` | Não | Endereço compatível com a API da OpenAI. Padrão: `https://api.openai.com/v1` |
 | `OPENAI_MODEL` | Não | Modelo usado na era 6. Padrão: `gpt-4o-mini` |
 
+Configuração usada em produção (Google Gemini):
+
+| Variável | Valor |
+| --- | --- |
+| `OPENAI_API_KEY` | chave do Google AI Studio (tipo *sensitive* na Vercel) |
+| `OPENAI_BASE_URL` | `https://generativelanguage.googleapis.com/v1beta/openai/` |
+| `OPENAI_MODEL` | `gemini-3.5-flash-lite` |
+
+O Google descontinuou o `gemini-2.5-flash` para contas novas; o `gemini-3.5-flash-lite` é o
+substituto indicado e responde em cerca de um segundo com boa qualidade em português. Outros
+modelos servidos pela mesma chave podem ser listados em
+`GET https://generativelanguage.googleapis.com/v1beta/models`.
+
 Nunca coloque chaves no código: use as variáveis de ambiente da Vercel.
 
 ## Publicação
